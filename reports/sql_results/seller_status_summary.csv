@@ -1,0 +1,4 @@
+status,sellers,orders,sales,sales_share_pct,shipped_late_pct,late_rate_pct,bad_review_pct
+Healthy,398,57890.0,6989658.1,68.7,4.7,5.4,11.5
+Watch,140,14131.0,1952668.55,19.2,14.1,8.0,15.0
+Needs action,87,9413.0,1227287.12,12.1,24.2,12.9,22.9

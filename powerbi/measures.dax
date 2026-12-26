@@ -1,0 +1,61 @@
+// All measures for the Olist report.
+// In Power BI Desktop: open DAX query view, paste this whole file, select Run,
+// compare the result with the expected values in GUIDE.md, then select
+// "Update model with changes" to save the measures.
+
+DEFINE
+    // ---- Sales ----
+    MEASURE 'fact_orders'[Sales] =
+        CALCULATE ( SUM ( 'fact_orders'[order_value] ), 'fact_orders'[is_sale] = 1 )
+    MEASURE 'fact_orders'[Orders] =
+        CALCULATE ( COUNTROWS ( 'fact_orders' ), 'fact_orders'[is_sale] = 1 )
+    MEASURE 'fact_orders'[Average Order Value] =
+        DIVIDE ( [Sales], [Orders] )
+    MEASURE 'fact_orders'[Sales Previous Month] =
+        CALCULATE ( [Sales], DATEADD ( 'dim_date'[date], -1, MONTH ) )
+    MEASURE 'fact_orders'[Sales Growth] =
+        DIVIDE ( [Sales] - [Sales Previous Month], [Sales Previous Month] )
+    MEASURE 'fact_order_items'[Item Sales] =
+        CALCULATE ( SUM ( 'fact_order_items'[sales] ), 'fact_orders'[is_sale] = 1 )
+
+    // ---- Delivery ----
+    MEASURE 'fact_orders'[Delivered Orders] =
+        CALCULATE ( COUNTROWS ( 'fact_orders' ), 'fact_orders'[is_delivered] = 1 )
+    MEASURE 'fact_orders'[Late Orders] =
+        CALCULATE ( COUNTROWS ( 'fact_orders' ), 'fact_orders'[is_delivered] = 1, 'fact_orders'[is_late] = 1 )
+    MEASURE 'fact_orders'[Late Rate] =
+        DIVIDE ( [Late Orders], [Delivered Orders] )
+    MEASURE 'fact_orders'[Average Delivery Days] =
+        AVERAGE ( 'fact_orders'[delivery_days] )
+    MEASURE 'fact_orders'[Average Dispatch Days] =
+        AVERAGE ( 'fact_orders'[dispatch_days] )
+    MEASURE 'fact_orders'[Average Transit Days] =
+        AVERAGE ( 'fact_orders'[transit_days] )
+    MEASURE 'fact_orders'[Missed Handover Rate] =
+        AVERAGE ( 'fact_orders'[shipped_late] )
+
+    // ---- Reviews ----
+    MEASURE 'fact_orders'[Reviews] =
+        CALCULATE ( COUNT ( 'fact_orders'[review_score] ), 'fact_orders'[is_sale] = 1 )
+    MEASURE 'fact_orders'[Average Review] =
+        CALCULATE ( AVERAGE ( 'fact_orders'[review_score] ), 'fact_orders'[is_sale] = 1 )
+    MEASURE 'fact_orders'[Bad Review Rate] =
+        DIVIDE (
+            CALCULATE ( COUNTROWS ( 'fact_orders' ), 'fact_orders'[is_sale] = 1, 'fact_orders'[is_bad_review] = 1 ),
+            [Reviews]
+        )
+
+EVALUATE
+ROW (
+    "Sales", [Sales],
+    "Orders", [Orders],
+    "Average Order Value", [Average Order Value],
+    "Item Sales", [Item Sales],
+    "Delivered Orders", [Delivered Orders],
+    "Late Orders", [Late Orders],
+    "Late Rate", [Late Rate],
+    "Average Delivery Days", [Average Delivery Days],
+    "Average Review", [Average Review],
+    "Bad Review Rate", [Bad Review Rate],
+    "Missed Handover Rate", [Missed Handover Rate]
+)

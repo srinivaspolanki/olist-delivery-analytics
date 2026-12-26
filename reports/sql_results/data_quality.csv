@@ -1,0 +1,12 @@
+check_no,issue,rows_affected,decision
+1,Orders outside Jan 2017 - Aug 2018 (nearly empty months),349,Left out of all analysis
+2,Canceled or unavailable orders,1234,Not counted as sales
+3,Status is delivered but the delivery date is missing,8,Left out of delivery analysis
+4,Orders with no items,775,Kept with zero sales (almost all canceled or unavailable)
+5,Orders with no review,768,Left out of review analysis
+6,Orders with more than one review,547,Latest review kept
+7,Review IDs shared by several orders,789,Review ID and order ID used together as the key
+8,"Shipped before purchase, or delivered before shipping",189,That stage length left empty
+9,Products with no category,610,Shown as Unknown
+10,Location points outside Brazil,42,Removed before finding each zip location
+11,"Delivered ON the promised day (late if times are compared, on time if dates are)",1292,Counted as on time

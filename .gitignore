@@ -1,0 +1,11 @@
+# Password file: never upload
+.env
+
+# Raw data: re-download with python src/download_data.py
+data/raw/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+*.pbix.tmp
