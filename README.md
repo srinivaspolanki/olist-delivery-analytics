@@ -2,7 +2,9 @@
 
 An end-to-end analysis of about 99,000 real orders from Olist, a Brazilian online marketplace, using PostgreSQL, Python and an interactive dashboard.
 
-![Dashboard overview](dashboard/screenshots/overview.png)
+**[Open the live dashboard](https://srinivaspolanki.github.io/olist-delivery-analytics/dashboard/)**
+
+[![Dashboard overview](dashboard/screenshots/overview.png)](https://srinivaspolanki.github.io/olist-delivery-analytics/dashboard/)
 
 ## Key findings
 
@@ -22,7 +24,7 @@ The link between lateness and bad reviews holds after controlling for price, fre
 
 | Part | Where |
 |---|---|
-| Interactive web dashboard | `dashboard/index.html` (download it and open it in a browser) |
+| Interactive web dashboard | [Live page](https://srinivaspolanki.github.io/olist-delivery-analytics/dashboard/), or open `dashboard/index.html` on your computer |
 | Analysis notebook: statistics, model, forecast | [`notebooks/olist_analysis.ipynb`](notebooks/olist_analysis.ipynb) |
 | SQL: schema, clean tables, analysis | [`sql/`](sql) |
 | Results of every SQL query | [`reports/sql_results/`](reports/sql_results) |
